@@ -1,3 +1,37 @@
+#let job-entry(title, period, contract: none, body) = block(
+  breakable: false, 
+  width: 100%,
+  below: 12pt
+)[
+  == #title
+  _#period _ \
+  #if contract != none [_#contract _ \ ]
+
+  #body
+]
+
+#let project-entry(title, period, contract: none, body) = block(
+  breakable: false, 
+  width: 100%
+)[
+  *#title* \
+  _#period _ \
+  #if contract != none [_#contract _ \ ]
+  #body
+]
+
+#let cert-entry(title, issuer_date, ..body) = block(
+  breakable: false,
+  width: 100%,
+  below: 12pt,
+)[
+  == #title
+  _#issuer_date _
+  #if body.pos().len() > 0 [
+    #body.pos().first()
+  ]
+]
+
 #let cv-template(
   name: "",
   role: "",
@@ -11,33 +45,59 @@
   linkedin: "",
   xing: "",
   photo: none,
+  lang: "en",
   body,
 ) = {
-  // Page setup (A4 and clean professional margins)
+  set text(lang: lang)
+
+  set document(title: name + " - CV", author: name)
+
+  let labels = if lang == "de" {
+    (
+      birthdate: "Geburtsdatum",
+      nationality: "Staatsangehörigkeit",
+      marital: "Familienstand",
+    )
+  } else {
+    (
+      birthdate: "Birthdate",
+      nationality: "Nationality",
+      marital: "Marital Status",
+    )
+  }
+
   set page(
     paper: "a4",
     margin: (x: 1.5cm, y: 1.5cm),
   )
   
-  // Base typography configuration
   set text(
     font: "Liberation Sans",
     size: 10pt,
     fill: rgb("#222222"),
   )
 
-  // Header text block (left-aligned if photo is present, centered otherwise)
+show heading: set block(sticky: true)
+show block: set block(breakable: true)
+
   let header_info = {
     text(size: 18pt, weight: "bold", fill: rgb("#111111"))[#name]
     v(2pt)
     text(size: 11pt, weight: "medium", fill: rgb("#444444"))[#role]
     v(6pt)
-    text(size: 9pt, fill: rgb("#555555"))[
+    text(size: 8.5pt, fill: rgb("#555555"))[
       #address #h(6pt) | #h(6pt) #phone \
-      #if birthdate != "" [Geburtsdatum: #birthdate ]
-      #if nationality != "" [ #h(6pt) | #h(6pt) #nationality ]
-      #if marital-status != "" [ #h(6pt) | #h(6pt) #marital-status ]
-      \
+
+      // Optionals
+      #let personal_items = ()
+      #if birthdate != none { personal_items.push([*#labels.birthdate:* #birthdate]) }
+      #if nationality != none { personal_items.push([*#labels.nationality:* #nationality]) }
+      #if marital-status != none { personal_items.push([*#labels.marital:* #marital-status]) }
+      #if personal_items.len() > 0 {
+        personal_items.join("  •  ")
+        [\ ]
+      }
+
       #v(3pt)
       #link("mailto:" + email)[#email]
       #if github != "" [
@@ -52,7 +112,6 @@
     ]
   }
 
-  // Conditional header rendering based on photo availability
   if photo != none {
     grid(
       columns: (1fr, auto),
@@ -79,8 +138,8 @@
 
   // Global styling for section headings
   show heading.where(level: 1): it => block(
-    below: 10pt,
-    above: 15pt,
+    below: 16pt,
+    above: 18pt,
     text(size: 12pt, weight: "bold", fill: rgb("#111111"))[#upper(it.body)]
   )
 

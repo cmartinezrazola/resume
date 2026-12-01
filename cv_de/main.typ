@@ -1,7 +1,7 @@
-#import "../template.typ": cv-template, job-entry, project-entry, cert-entry
+#import "../template-cv.typ": template-cv, job-entry, project-entry, cert-entry
 #import "../private.typ": personal_info, localized_info
 
-#show: cv-template.with(
+#show: template-cv.with(
   ..personal_info,
   ..localized_info.de,
   lang: "de",

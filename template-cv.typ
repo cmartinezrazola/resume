@@ -32,7 +32,7 @@
   ]
 ]
 
-#let cv-template(
+#let template-cv(
   name: "",
   role: "",
   email: "",

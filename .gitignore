@@ -1,5 +1,7 @@
 # Sensitive personal data
 private.typ
+applications/*
+!applications/_template_application/
 
 # Compiled output & Typst cache
 *.pdf

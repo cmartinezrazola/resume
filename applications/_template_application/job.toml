@@ -1,0 +1,26 @@
+[letter]
+lang = "de"
+location_date = "München, 1. Dezember 2026"
+role = "Ingenieur Maschinenbau & Mechatronik | CAE & Software Engineering"
+subject = "Bewerbung als Simulations- / Softwareingenieur (m/w/d) – Referenz: REF-2026-089"
+
+[recipient]
+company = "Beispiel GmbH"
+gender = "f"
+firstname = "Erika"
+lastname = "Musterfrau"
+address = "Musterstraße 12\n80331 München"
+
+[meta]
+id = "0000"
+date = "02.12.2026"
+area = "FEM"
+distance = 594
+status = "rejected 31.07.2026" 
+notes = "phone call 30.07.2026"
+
+[meta.links]
+linkedin = "https://www.linkedin.com/jobs/view/..."
+company = "https://karriere.beispiel.de/jobs/12345"
+
+

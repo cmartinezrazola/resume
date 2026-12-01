@@ -1,25 +1,32 @@
-#import "../template-letter.typ": template-letter
-#import "../private.typ": personal_info
+#import "../../template-letter.typ": template-letter
+#import "../../private.typ": personal_info
+
+#let job = toml("job.toml")
+#let rec = job.at("recipient", default: (:))
+#let ltr = job.at("letter", default: (:))
+
+// Helper to treat empty strings in TOML as `none`
+#let opt(val) = if val == none or val == "" { none } else { val }
 
 #show: template-letter.with(
   name: personal_info.at("name", default: "Cesar Martinez"),
-  role: "Ingenieur Maschinenbau & Mechatronik | CAE & Software Engineering",
+  role: opt(ltr.at("role", default: none)),
   email: personal_info.at("email", default: ""),
   phone: personal_info.at("phone", default: ""),
   address: personal_info.at("address", default: "München"),
   github: personal_info.at("github", default: ""),
   linkedin: personal_info.at("linkedin", default: ""),
   xing: personal_info.at("xing", default: ""),
-  company: "[Name des Unternehmens]",
-  recipient-gender: "f",
-  recipient-firstname: "Erika",
-  recipient-lastname: "Musterfrau",
+  company: opt(rec.at("company", default: none)),
+  recipient-gender: opt(rec.at("gender", default: none)),
+  recipient-firstname: opt(rec.at("firstname", default: none)),
+  recipient-lastname: opt(rec.at("lastname", default: none)),
   recipient-name: none,
-  company-address: "[Straße Hausnummer]\n[PLZ Ort]",
-  location-date: "München, 26. November 2026",
-  subject: "Bewerbung als [Titel der Stelle, z. B. Simulations- / Softwareingenieur (m/w/d)] – Referenz: [falls vorhanden]",
+  company-address: opt(rec.at("address", default: none)),
+  location-date: opt(ltr.at("location_date", default: none)),
+  subject: opt(ltr.at("subject", default: none)),
   sign-off: none,
-  lang: "de",
+  lang: ltr.at("lang", default: "de"),
 )
 
 Mit großem Interesse bewerbe ich mich auf die ausgeschriebene Position in Ihrem Hause. Durch mein Doppeldiplom in Maschinenbau und Mechatronik sowie über 20 Jahre Berufserfahrung an der Schnittstelle von numerischer Struktur-/Crashsimulation (FEM/CAE) und technischer Softwareentwicklung bringe ich sowohl tiefes Systemverständnis als auch praxiserprobte Automatisierungskompetenz mit.

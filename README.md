@@ -59,14 +59,13 @@ Because each language lives in its own subdirectory (`cv_en/`, `cv_de/`) while s
 
 **English version:**
 ```bash
-typst compile --root . cv_en/main.typ cv_en/cv_en.pdf
+typst compile --root . cv_en/main.typ cv_en/Resume-Cesar-Martinez-Razola.pdf
 ```
 
-**German version (Lebenslauf):**
+**German version:**
 ```bash
-typst compile --root . cv_de/main.typ cv_de/cv_de.pdf
-typst compile --root . letter_de/main.typ letter_de/letter_de.pdf
-typst compile --root . applications/_template_application/cover-letter.typ applications/_template_application/Anschreiben-Cesar-Martinez-Razola.pdf
+typst compile --root . cv_de/main.typ cv_de/Lebenslauf-Cesar-Martinez-Razola.pdf
+typst compile --root . applications/0220/cover-letter.typ applications/0220/Anschreiben-Cesar-Martinez-Razola.pdf
 ```
 
 ### 4. Live Watch Mode (Optional)
